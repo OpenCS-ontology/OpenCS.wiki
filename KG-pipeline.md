@@ -26,7 +26,7 @@ Solution requires running Docker, we recommend downloading [Docker Desktop](http
 This component is responsible for scraping information about articles from SCPE and FedCSIS archives and creating Turtle files that include fundamental article details such as authors, title, abstract, publication date, etc. It also downloads the articles in PDF format for possible further processing.
 
 ## [Information extractor](https://github.com/OpenCS-ontology/information-extractor)
-This component, for a given research article, extracts various structured information such as figures, labels, formulas, sections and bibliographies using the `GROBID` Docker container. It takes articles' PDFs and Turtle files as input and returns new Turtle files enriched with the extracted information. Its primary intent is to be executed as a Docker container within the [kg-pipeline](https://github.com/OpenCS-ontology/kg-pipeline). Nevertheless, it is equally feasible to run it autonomously.
+This component, for a given research article, extracts various structured information such as figures, labels, formulas, sections and bibliographies using the `GROBID` Docker container. It takes articles' PDFs and Turtle files as input and returns new Turtle files enriched with the extracted information.
 
 
 ### Solution overwiev
