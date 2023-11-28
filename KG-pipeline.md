@@ -15,10 +15,11 @@ Solution requires running Docker, we recommend downloading [Docker Desktop](http
 # Usage
 1. Make sure your working directory is set to `kg-pipeline` repository folder
 2. Make sure Docker Desktop is running (if you are on Windows we recommend using [WSL](https://learn.microsoft.com/en-us/windows/wsl/install))
-3. run `bash ./run_project.sh  csis_volumes=volume_numbers scpe_issues=issue_numbers`, where:
+3. Run `bash ./run_project.sh  csis_volumes=volume_numbers scpe_issues=issue_numbers`, where:
    
    - `volume_numbers` is a string consisting of CSIS archive volumes you want to process in a form of numbers separated by commas (e.g. "1,2,3") 
    - `issue_numbers` is a string consisting of SCPE archive issues you want to process in a form of numbers separated by commas (e.g. "1,2,3")
+4. After pipeline run, the final Knowledge Grap will be available at ....
 # Modules
 
 ## [Publication scraper](https://github.com/OpenCS-ontology/publication-scraper)
