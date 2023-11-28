@@ -41,5 +41,7 @@ Solution performs following steps on each paper:
 This component creates embeddings for abstracts and titles of academic research papers. It takes the articles' Turtle files and enriches them with embedding vectors. Additionally, this module generates embeddings for keywords extracted from the OpenCS ontology and saves them in JSON format.
 
 ## [Topical classifier](https://github.com/OpenCS-ontology/topical-classifier-elastic)
+This component assigns the best matching concepts from the [OpenCS ontology](https://github.com/OpenCS-ontology/OpenCS) to given scientific articles based on their titles, abstracts, and embeddings. Although the name contains the word 'classifier,' the task is unsupervised, and the solution employs the `Elastic Search` search engine. This tool takes articles' turtle files as input and creates an Elastic Search index
+that encompasses both text and vector search to identify the most relevant concepts for each paper, facilitating the association of papers with pertinent ontology terms.
 
 ## [Publication recommender](https://github.com/OpenCS-ontology/publication-recommender)
