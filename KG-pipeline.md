@@ -1,11 +1,11 @@
 ***Introduction***
 
-## Publication scraper
+## [Publication scraper](https://github.com/OpenCS-ontology/publication-scraper)
 
-## Information extractor
+## [Information extractor](https://github.com/OpenCS-ontology/information-extractor)
 
-## Publication embedder
+## [Publication embedder](https://github.com/OpenCS-ontology/publication-embeddings)
 
-## Topical classifier
+## [Topical classifier](https://github.com/OpenCS-ontology/topical-classifier-elastic)
 
-## Publication recommender
+## [Publication recommender](https://github.com/OpenCS-ontology/publication-recommender)
