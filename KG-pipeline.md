@@ -5,12 +5,15 @@ a different archive and integrate it with our scraper module. Our system relies 
 each specifically designed to execute a distinct data processing step. These containers are orchestrated seamlessly through 
 a single shell file that is stored within this repository. Solution consists of the components covered in [Modules](KG-pipeline#modules) section.
 
+
 # Requirements
 Solution requires running Docker, we recommend downloading [Docker Desktop](https://docs.docker.com/desktop/)
+
 
 # Instalation
 1. Set your working directory to the location where you want to download this repository.
 3. run `git clone https://github.com/OpenCS-ontology/kg-pipeline`
+
 
 # Usage
 1. Make sure your working directory is set to `kg-pipeline` repository folder
@@ -20,14 +23,18 @@ Solution requires running Docker, we recommend downloading [Docker Desktop](http
    - `volume_numbers` is a string consisting of CSIS archive volumes you want to process in a form of numbers separated by commas (e.g. "1,2,3") 
    - `issue_numbers` is a string consisting of SCPE archive issues you want to process in a form of numbers separated by commas (e.g. "1,2,3")
 4. After pipeline run, the final Knowledge Grap will be available at ....
+
+
 # Modules
 
 ## [Publication scraper](https://github.com/OpenCS-ontology/publication-scraper)
 This component is responsible for scraping information about articles from SCPE and FedCSIS archives and creating Turtle files that include fundamental article details such as authors, title, abstract, publication date, etc. It also downloads the articles in PDF format for possible further processing.
 
+### Solution overview
+
+
 ## [Information extractor](https://github.com/OpenCS-ontology/information-extractor)
 This component, for a given research article, extracts various structured information such as figures, labels, formulas, sections and bibliographies using the `GROBID` Docker container. It takes articles' PDFs and Turtle files as input and returns new Turtle files enriched with the extracted information.
-
 
 ### Solution overwiev
 Solution performs following steps on each paper:
@@ -38,12 +45,21 @@ Solution performs following steps on each paper:
 5. Save the extracted information in the form of a Turtle file using `rdflib` library
 6. Merge the basic Turtle file of the original article with the one created during the processing in this module using `rdflib` library
 
+
 ## [Publication embedder](https://github.com/OpenCS-ontology/publication-embeddings)
 This component creates embeddings for abstracts and titles of academic research papers. It takes the articles' Turtle files and enriches them with embedding vectors. Additionally, this module generates embeddings for keywords extracted from the OpenCS ontology and saves them in JSON format.
+
+### Solution overview
+
 
 ## [Topical classifier](https://github.com/OpenCS-ontology/topical-classifier-elastic)
 This component assigns the best matching concepts from the [OpenCS ontology](https://github.com/OpenCS-ontology/OpenCS) to given scientific articles based on their titles, abstracts, and embeddings. Although the name contains the word 'classifier,' the task is unsupervised, and the solution employs the `Elastic Search` search engine. This tool takes articles' turtle files as input and creates an Elastic Search index
 that encompasses both text and vector search to identify the most relevant concepts for each paper, facilitating the association of papers with pertinent ontology terms.
 
+### Solution overview
+
+
 ## [Publication recommender](https://github.com/OpenCS-ontology/publication-recommender)
-This component is responsible for finding similar articles based on their embeddings. It also merges the articles' Turtle files into one knowledge graph. The component takes articles' Turtle files with embeddings as input and creates two Turtle files: one linking similar papers and second which is a merged knowledge graph.
+This component is responsible for finding similar articles based on their embeddings. It also merges the articles' Turtle files into one knowledge graph. The component takes articles' Turtle files with embeddings as input and creates Turtle file linking similar papers and a folder with merged knowledge graph.
+
+### Solution overview
