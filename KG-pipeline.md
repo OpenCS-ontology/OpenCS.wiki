@@ -45,3 +45,4 @@ This component assigns the best matching concepts from the [OpenCS ontology](htt
 that encompasses both text and vector search to identify the most relevant concepts for each paper, facilitating the association of papers with pertinent ontology terms.
 
 ## [Publication recommender](https://github.com/OpenCS-ontology/publication-recommender)
+This component is responsible for finding similar articles based on their embeddings. It also merges the articles' Turtle files into one knowledge graph. The component takes articles' Turtle files with embeddings as input and creates two Turtle files: one linking similar papers and second which is a merged knowledge graph.
