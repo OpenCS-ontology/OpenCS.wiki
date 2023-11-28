@@ -22,6 +22,7 @@ Solution requires running Docker, we recommend downloading [Docker Desktop](http
 # Modules
 
 ## [Publication scraper](https://github.com/OpenCS-ontology/publication-scraper)
+This component is responsible for scraping information about articles from SCPE and FedCSIS archives and creating Turtle files that include fundamental article details such as authors, title, abstract, publication date, etc. It also downloads the articles in PDF format for possible further processing.
 
 ## [Information extractor](https://github.com/OpenCS-ontology/information-extractor)
 
