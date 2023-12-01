@@ -114,7 +114,14 @@ embedding_field = FieldSchema(
 )
 ```
 3. For each scraped article it extracts their id (`uri`), `title` and `abstract` and insert this into created collection
-4. For each article solution queries the database to find the most related to it papers. It uses following query:
+4. Solution creates index for this collection with following parameters:
+```json
+{
+    "metric_type":"COSINE",
+    "index_type":"FLAT"
+}
+```
+5. For each article solution queries the index to find the most related to it papers. It uses following query:
 ```python
 collection.search(
             data=[embedding], 
@@ -134,5 +141,9 @@ search_params = {
     "offset": 1, 
     "ignore_growing": False
 }
-We employ offset: 1 to skip the most closely related article. This is done intentionally, as the queried article itself is considered, and we aim to exclude it from the results by introducing an offset of 1.
 ```
+We employ offset: 1 to skip the most closely related article. This is done intentionally, as the queried article itself is considered, and we aim to exclude it from the results by introducing an offset of 1.
+6. The solution generates an output file that comprises each scraped article along with a list of related papers, accompanied by their respective relation scores.
+
+Note that:
+To determine the number of articles to be saved as related papers for each paper, the solution leverages the KneeLocator from the [kneed](https://kneed.readthedocs.io/en/stable/) library. This approach helps identify a suitable threshold or "knee point" in the relation scores, aiding in the determination of the optimal number of related papers to be included in the output file.
