@@ -55,7 +55,7 @@ This component creates embeddings for abstracts and titles of academic research 
 ### Solution overview
 For each input article following operations are executed:
 1. Extract article title and abstract form its Turtle file
-2. Create a single embedding vector using title and abstract using [allenai specter](https://huggingface.co/allenai/specter2_aug2023refresh_base) model for longer sequences.
+2. Create a single embedding vector using title and abstract using [allenai specter2](https://huggingface.co/allenai/specter2_aug2023refresh_base) model for longer sequences.
 3. Add created vector to input Turtle file
 
 After that our solution splits concepts from [OpenCS ontology](https://github.com/OpenCS-ontology/OpenCS) into batches and for every batch it creates `json` file containing concepts with information about them in a format:
@@ -69,7 +69,7 @@ After that our solution splits concepts from [OpenCS ontology](https://github.co
    },
 }
 ```
-Embedding vectors are created using [allenai specter](https://huggingface.co/allenai/specter2_aug2023refresh_base) model for short sequences
+Embedding vectors are created using [allenai specter2](https://huggingface.co/allenai/specter2_aug2023refresh_base) model for short sequences
 
 ## [Topical classifier](https://github.com/OpenCS-ontology/topical-classifier-elastic)
 This component assigns the best matching concepts from the [OpenCS ontology](https://github.com/OpenCS-ontology/OpenCS) to given scientific articles based on their titles, abstracts, and embeddings. Although the name contains the word 'classifier,' the task is unsupervised, and the solution employs the `ElasticSearch` search engine. This tool takes articles' turtle files as input and creates an `ElasticSearch` index
@@ -252,3 +252,12 @@ We employ offset: 1 to skip the most closely related article. This is done inten
 
 Note that:
 * To determine the number of articles to be saved as related papers for each paper, the solution leverages the KneeLocator from the [kneed](https://kneed.readthedocs.io/en/stable/) library.
+
+7. During the KG-pipeline run, every Turtle file generated is now utilized to construct a unified knowledge graph. To ensure efficient data management and avoid creating excessively large files, the final graph is divided into separate files, each containing specific information categories such as
+* articles
+* authors
+* bibliography
+* conference papers
+* papers
+* organizations
+* other information
