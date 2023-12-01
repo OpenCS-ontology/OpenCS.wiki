@@ -30,16 +30,18 @@ Solution requires running Docker, we recommend downloading [Docker Desktop](http
 ## [Publication scraper](https://github.com/OpenCS-ontology/publication-scraper)
 This component is responsible for scraping information about articles from SCPE and FedCSIS archives and creating Turtle files that include fundamental article details such as authors, title, abstract, publication date, etc. It also downloads the articles in PDF format for possible further processing.
 
-### Solution overview
+### Module overview
 1. Given CSIS volumes and SCPE issues numbers, this module scrape their sites
 2. Save articles' PDF files
 3. Save scraped information in form of a dataclass (one instance for each article)
 4. Convert dataclass instance to a Turtle file
 
+### Module output
+
 ## [Information extractor](https://github.com/OpenCS-ontology/information-extractor)
 This component, for a given research article, extracts various structured information such as figures, labels, formulas, sections and bibliographies using the `GROBID` Docker container. It takes articles' PDFs and Turtle files as input and returns new Turtle files enriched with the extracted information.
 
-### Solution overwiev
+### Module overwiev
 Solution performs following steps on each paper:
 1. Take PDF files of given paper from input folder
 2. Process it using `GROBID` library which extracts many information from these files (`input`: PDF file, `output`: XML)
@@ -48,11 +50,12 @@ Solution performs following steps on each paper:
 5. Save the extracted information in the form of a Turtle file using `rdflib` library
 6. Merge the basic Turtle file of the original article with the one created during the processing in this module using `rdflib` library
 
+### Module output
 
 ## [Publication embedder](https://github.com/OpenCS-ontology/publication-embeddings)
 This component creates embeddings for abstracts and titles of academic research papers. It takes the articles' Turtle files and enriches them with embedding vectors. Additionally, this module generates embeddings for keywords extracted from the OpenCS ontology and saves them in JSON format.
 
-### Solution overview
+### Module overview
 For each input article following operations are executed:
 1. Extract article title and abstract form its Turtle file
 2. Create a single embedding vector using title and abstract using [allenai specter2](https://huggingface.co/allenai/specter2_aug2023refresh_base) model for longer sequences.
@@ -71,11 +74,13 @@ After that our solution splits concepts from [OpenCS ontology](https://github.co
 ```
 Embedding vectors are created using [allenai specter2](https://huggingface.co/allenai/specter2_aug2023refresh_base) model for short sequences
 
+### Module output
+
 ## [Topical classifier](https://github.com/OpenCS-ontology/topical-classifier-elastic)
 This component assigns the best matching concepts from the [OpenCS ontology](https://github.com/OpenCS-ontology/OpenCS) to given scientific articles based on their titles, abstracts, and embeddings. Although the name contains the word 'classifier,' the task is unsupervised, and the solution employs the `ElasticSearch` search engine. This tool takes articles' turtle files as input and creates an `ElasticSearch` index
 that encompasses both text and vector search to identify the most relevant concepts for each paper, facilitating the association of papers with pertinent ontology terms.
 
-### Solution overview
+### Module overview
 1. The solution presupposes the existence of a running ElasticSearch container on port 9200, a service facilitated by KG-pipeline orchestration. It endeavors to establish a connection with the container by attempting a GET request to localhost:9200. In the event that this attempt proves unsuccessful, the process halts temporarily and retries after a few seconds. This delay is implemented to account for the time required by the ES container to complete its setup process.
 2. It creates `ES index` for concepts taken from `OpenCS ontology` repository using following mapping:
 ```json
@@ -182,11 +187,12 @@ Note that:
 * The final score for the maximum of 'multi_match' queries is scaled down by a factor of 0.1. This adjustment is made because raw scores derived from text similarity aren't an optimal means of identifying the most fitting concepts, a conclusion supported through empirical evidence. The utilization of such scores is necessitated by the potential inaccuracies in embeddings for certain concepts, particularly those that are unique and lack broader or related counterparts. In such cases, 'cosine_similarity' may yield erroneously low scores, but 'multi_match' has the capacity to provide a higher score if the concept is indeed referenced in the title or abstract.
 * To determine the number of concepts to be saved as related for each paper, the solution leverages the KneeLocator from the [kneed](https://kneed.readthedocs.io/en/stable/) library. This approach helps identify a suitable threshold or "knee point" in the relation scores, aiding in the determination of the optimal number of related concepts to be included in the output file.
 
+### Module output
 
 ## [Publication recommender](https://github.com/OpenCS-ontology/publication-recommender)
 This component is responsible for finding similar articles based on their embeddings. It also merges the articles' Turtle files into one knowledge graph. The component takes articles' Turtle files with embeddings as input and creates Turtle file linking similar papers and a folder with merged knowledge graph.
 
-### Solution overview
+### Module overview
 1. The solution establishes a connection to the milvus-standalone container, operating under the assumption that the containers milvus-standalone, milvus-etcd, and milvus-minio are already running. This prerequisite is anticipated and integrated into the KG-pipeline, ensuring the seamless execution of the solution by leveraging the presence of these specified containers.
 2. It creates a Milvus collection within a database with following schema:
 ```python
@@ -261,3 +267,5 @@ Note that:
 * papers
 * organizations
 * other information
+
+### Module output
