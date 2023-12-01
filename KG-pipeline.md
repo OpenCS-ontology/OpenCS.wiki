@@ -76,9 +76,63 @@ This component assigns the best matching concepts from the [OpenCS ontology](htt
 that encompasses both text and vector search to identify the most relevant concepts for each paper, facilitating the association of papers with pertinent ontology terms.
 
 ### Solution overview
-1. Solution assumes there is a running `ElasticSearch` container on port `9200` (provided by KG-pipeline orchestration) and it tries to establish connection with it. When it can not successfuly send GET to `localhost:9200` it stops and tries again after few seconds due to the fact that `ES` container need a while to fully 
+1. The solution presupposes the existence of a running ElasticSearch container on port 9200, a service facilitated by KG-pipeline orchestration. It endeavors to establish a connection with the container by attempting a GET request to localhost:9200. In the event that this attempt proves unsuccessful, the process halts temporarily and retries after a few seconds. This delay is implemented to account for the time required by the ES container to complete its setup process.
 
 ## [Publication recommender](https://github.com/OpenCS-ontology/publication-recommender)
 This component is responsible for finding similar articles based on their embeddings. It also merges the articles' Turtle files into one knowledge graph. The component takes articles' Turtle files with embeddings as input and creates Turtle file linking similar papers and a folder with merged knowledge graph.
 
 ### Solution overview
+1. The solution establishes a connection to the milvus-standalone container, operating under the assumption that the containers milvus-standalone, milvus-etcd, and milvus-minio are already running. This prerequisite is anticipated and integrated into the KG-pipeline, ensuring the seamless execution of the solution by leveraging the presence of these specified containers.
+2. It creates a Milvus collection within a database with following schema:
+```python
+Collection(
+  name=collection_name,
+  schema=collection_schema,
+  using='default',
+  shards_num=2
+)
+```
+
+where
+
+```python
+paper_id = FieldSchema(
+  name="paper_id",
+  dtype=DataType.VARCHAR,
+  is_primary=True,
+  max_length=200
+)
+paper_title = FieldSchema(
+  name="paper_title",
+  dtype=DataType.VARCHAR,
+  max_length=200
+)
+embedding_field = FieldSchema(
+  name="embedding_field",
+  dtype=DataType.FLOAT_VECTOR,
+  dim=768
+)
+```
+3. For each scraped article it extracts their id (`uri`), `title` and `abstract` and insert this into created collection
+4. For each article solution queries the database to find the most related to it papers. It uses following query:
+```python
+collection.search(
+            data=[embedding], 
+            anns_field="embedding_field", 
+            param=search_params,
+            limit=16,
+            expr=None,
+            output_fields=['paper_title', 'distance']
+        )
+```
+
+where
+
+```python
+search_params = {
+    "metric_type": "COSINE", 
+    "offset": 1, 
+    "ignore_growing": False
+}
+We employ offset: 1 to skip the most closely related article. This is done intentionally, as the queried article itself is considered, and we aim to exclude it from the results by introducing an offset of 1.
+```
