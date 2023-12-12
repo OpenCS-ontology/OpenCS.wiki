@@ -38,7 +38,7 @@ This component is responsible for scraping information about articles from SCPE 
 
 ### Module output
 
-[scraper_output.pdf](https://github.com/OpenCS-ontology/OpenCS/files/13653808/scraper_output.pdf)
+![scraper_out](https://github.com/OpenCS-ontology/OpenCS/assets/72312243/6f6fa9b9-ac0e-4eba-8c2b-d17decaf3c32)
 
 ## [Information extractor](https://github.com/OpenCS-ontology/information-extractor)
 This component, for a given research article, extracts various structured information such as figures, labels, formulas, sections and bibliographies using the `GROBID` Docker container. It takes articles' PDFs and Turtle files as input and returns new Turtle files enriched with the extracted information.
