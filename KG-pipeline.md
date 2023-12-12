@@ -38,7 +38,7 @@ This component is responsible for scraping information about articles from SCPE 
 
 ### Module output
 
-![scraper_out](https://github.com/OpenCS-ontology/OpenCS/assets/72312243/6f6fa9b9-ac0e-4eba-8c2b-d17decaf3c32)
+<img src="https://github.com/OpenCS-ontology/OpenCS/assets/72312243/6f6fa9b9-ac0e-4eba-8c2b-d17decaf3c32" width=150% height=150%>
 
 ## [Information extractor](https://github.com/OpenCS-ontology/information-extractor)
 This component, for a given research article, extracts various structured information such as figures, labels, formulas, sections and bibliographies using the `GROBID` Docker container. It takes articles' PDFs and Turtle files as input and returns new Turtle files enriched with the extracted information.
@@ -53,6 +53,9 @@ The solution performs the following steps on each paper:
 6. Merge the basic Turtle file of the original article with the one created during the processing in this module using `rdflib` library
 
 ### Module output
+
+![info_out](https://github.com/OpenCS-ontology/OpenCS/assets/72312243/4c9b1992-565b-43ac-a0b9-a4c989e653d9)
+
 
 ## [Publication embedder](https://github.com/OpenCS-ontology/publication-embeddings)
 This component creates embeddings for abstracts and titles of academic research papers. It takes the articles' Turtle files and enriches them with embedding vectors. Additionally, this module generates embeddings for keywords extracted from the OpenCS ontology and saves them in JSON format.
