@@ -3,11 +3,11 @@ KG-pipeline is created to generate a comprehensive knowledge graph from CS docum
 namely SCPE and CSIS. However, this list may be extended if someone wishes to implement a scraper compatible with 
 a different archive and integrate it with our scraper module. Our system relies on the utilization of Docker containers, 
 each specifically designed to execute a distinct data processing step. These containers are orchestrated seamlessly through 
-a single shell file that is stored within this repository. Solution consists of the components covered in [Modules](KG-pipeline#modules) section.
+a single shell file that is stored within this repository. The solution consists of the components covered in [Modules](KG-pipeline#modules) section.
 
 
 # Requirements
-Solution requires running Docker, we recommend downloading [Docker Desktop](https://docs.docker.com/desktop/)
+The solution requires running Docker, we recommend downloading [Docker Desktop](https://docs.docker.com/desktop/)
 
 
 # Instalation
@@ -31,21 +31,23 @@ Solution requires running Docker, we recommend downloading [Docker Desktop](http
 This component is responsible for scraping information about articles from SCPE and FedCSIS archives and creating Turtle files that include fundamental article details such as authors, title, abstract, publication date, etc. It also downloads the articles in PDF format for possible further processing.
 
 ### Module overview
-1. Given CSIS volumes and SCPE issues numbers, this module scrape their sites
+1. Given CSIS volumes and SCPE issues numbers, this module scrapes their sites
 2. Save articles' PDF files
-3. Save scraped information in form of a dataclass (one instance for each article)
+3. Save scraped information in the form of a dataclass (one instance for each article)
 4. Convert dataclass instance to a Turtle file
 
 ### Module output
 
+<img width="454" alt="scraper_output" src="https://github.com/OpenCS-ontology/OpenCS/assets/72312243/a57fc3dd-05b9-4a0e-9ca0-2c8d7f7f6722">
+
 ## [Information extractor](https://github.com/OpenCS-ontology/information-extractor)
 This component, for a given research article, extracts various structured information such as figures, labels, formulas, sections and bibliographies using the `GROBID` Docker container. It takes articles' PDFs and Turtle files as input and returns new Turtle files enriched with the extracted information.
 
-### Module overwiev
-Solution performs following steps on each paper:
-1. Take PDF files of given paper from input folder
+### Module overview
+The solution performs the following steps on each paper:
+1. Take PDF files of the given paper from the input folder
 2. Process it using `GROBID` library which extracts many information from these files (`input`: PDF file, `output`: XML)
-3. Parse XML and convert it into dictionary using `xmltodict` library
+3. Parse XML and convert it into a dictionary using `xmltodict` library
 4. Extract needed information from dictionaries
 5. Save the extracted information in the form of a Turtle file using `rdflib` library
 6. Merge the basic Turtle file of the original article with the one created during the processing in this module using `rdflib` library
@@ -57,11 +59,11 @@ This component creates embeddings for abstracts and titles of academic research 
 
 ### Module overview
 For each input article following operations are executed:
-1. Extract article title and abstract form its Turtle file
+1. Extract the article title and abstract from its Turtle file
 2. Create a single embedding vector using title and abstract using [allenai specter2](https://huggingface.co/allenai/specter2_aug2023refresh_base) model for longer sequences.
 3. Add created vector to input Turtle file
 
-After that our solution splits concepts from [OpenCS ontology](https://github.com/OpenCS-ontology/OpenCS) into batches and for every batch it creates `json` file containing concepts with information about them in a format:
+After that our solution splits concepts from [OpenCS ontology](https://github.com/OpenCS-ontology/OpenCS) into batches and for every batch, it creates `json` file containing concepts with information about them in a format:
 ```json 
 {
    "OpenCS_ID_1": {
@@ -81,8 +83,8 @@ This component assigns the best matching concepts from the [OpenCS ontology](htt
 that encompasses both text and vector search to identify the most relevant concepts for each paper, facilitating the association of papers with pertinent ontology terms.
 
 ### Module overview
-1. The solution presupposes the existence of a running ElasticSearch container on port 9200, a service facilitated by KG-pipeline orchestration. It endeavors to establish a connection with the container by attempting a GET request to localhost:9200. In the event that this attempt proves unsuccessful, the process halts temporarily and retries after a few seconds. This delay is implemented to account for the time required by the ES container to complete its setup process.
-2. It creates `ES index` for concepts taken from `OpenCS ontology` repository using following mapping:
+1. The solution presupposes the existence of a running ElasticSearch container on port 9200, a service facilitated by KG-pipeline orchestration. It endeavors to establish a connection with the container by attempting a GET request to localhost:9200. If this attempt proves unsuccessful, the process halts temporarily and retries after a few seconds. This delay is implemented to account for the time required by the ES container to complete its setup process.
+2. It creates `ES index` for concepts taken from `OpenCS ontology` repository using the following mapping:
 ```json
 {
     "mappings": {
@@ -102,12 +104,12 @@ that encompasses both text and vector search to identify the most relevant conce
 
 where
 
-* `prefLabel`: [skos:prefLabel]() property which means preferred lexical label for a resource, in a given language (english)
+* `prefLabel`: [skos:prefLabel]() property which means the preferred lexical label for a resource, in a given language (english)
 * `broader`: [skos:broader](https://www.w3.org/2009/08/skos-reference/skos.html#broader) property used for storing papers which are more general than a subjecr
 * `related`: [skos:related](https://www.w3.org/2009/08/skos-reference/skos.html#related) property used for storing papers related to a subject
 * `embedding`: embedding vector for a concept created in [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/KG-pipeline/_edit#publication-embedder)
-* `opencs_uid`: ID of a concept taken from `OpenCs ontology` repository
-3. Now it is possible to query each input paper to created index in order to find the most related concepts for them. We use a following query:
+* `opencs_uid`: ID of a concept taken from the `OpenCs ontology` repository
+3. Now it is possible to query each input paper to created index to find the most related concepts for them. We use the following query:
 ```json
 {
     "size": 20,
@@ -177,24 +179,24 @@ where
 * `abstract`: queried paper's abstract
 * `embedding`: queried paper's embedding vector created in [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/KG-pipeline/_edit#publication-embedder) module
 
-To put it more simply this query for every paper and concept calculates [multi_match](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-multi-match-query.html) query for both queried paper's title and abstract using `most_fields` type for concept's `prefLabel`(score to the power of 3), `related` and `broader` traits with 0.5 `tie_breaker`. It also calculates cosine similarity between paper's embedding vector and the one from given concept
+To put it more simply this query for every paper and concept calculates [multi_match](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-multi-match-query.html) query for both queried paper's title and abstract using `most_fields` type for concept's `prefLabel`(score to the power of 3), `related` and `broader` traits with 0.5 `tie_breaker`. It also calculates cosine similarity between the paper's embedding vector and the one from a given concept
 
-4. Final score for each concept is calculated using formula `500*cosine_similarity + 0.1*MAX(multi_match_title_score, multi_match_abstract_score)`
+4. Final score for each concept is calculated using the formula `500*cosine_similarity + 0.1*MAX(multi_match_title_score, multi_match_abstract_score)`
 5. The solution saves the most related concepts for each paper to the corresponding paper's Turtle file, including their associated relation scores.
 
 Note that:
 * Multiplying the cosine similarity by 500 is crucial as it serves to recalibrate this score, typically ranging between 0 and 1. This adjustment aligns the cosine similarity scores with those generated by the 'multi-search' query, which typically yields scores falling within the range of 300 to 500. It's noteworthy that the algorithm employed within the 'multi_match' query makes it challenging to establish precise upper and lower limits for these scores.
-* The final score for the maximum of 'multi_match' queries is scaled down by a factor of 0.1. This adjustment is made because raw scores derived from text similarity aren't an optimal means of identifying the most fitting concepts, a conclusion supported through empirical evidence. The utilization of such scores is necessitated by the potential inaccuracies in embeddings for certain concepts, particularly those that are unique and lack broader or related counterparts. In such cases, 'cosine_similarity' may yield erroneously low scores, but 'multi_match' has the capacity to provide a higher score if the concept is indeed referenced in the title or abstract.
+* The final score for the maximum of 'multi_match' queries is scaled down by a factor of 0.1. This adjustment is made because raw scores derived from text similarity aren't an optimal means of identifying the most fitting concepts, a conclusion supported by empirical evidence. The utilization of such scores is necessitated by the potential inaccuracies in embeddings for certain concepts, particularly those that are unique and lack broader or related counterparts. In such cases, 'cosine_similarity' may yield erroneously low scores, but 'multi_match' can provide a higher score if the concept is indeed referenced in the title or abstract.
 * To determine the number of concepts to be saved as related for each paper, the solution leverages the KneeLocator from the [kneed](https://kneed.readthedocs.io/en/stable/) library. This approach helps identify a suitable threshold or "knee point" in the relation scores, aiding in the determination of the optimal number of related concepts to be included in the output file.
 
 ### Module output
 
 ## [Publication recommender](https://github.com/OpenCS-ontology/publication-recommender)
-This component is responsible for finding similar articles based on their embeddings. It also merges the articles' Turtle files into one knowledge graph. The component takes articles' Turtle files with embeddings as input and creates Turtle file linking similar papers and a folder with merged knowledge graph.
+This component is responsible for finding similar articles based on their embeddings. It also merges the articles' Turtle files into one knowledge graph. The component takes articles' Turtle files with embeddings as input and creates a Turtle file linking similar papers and a folder with a merged knowledge graph.
 
 ### Module overview
 1. The solution establishes a connection to the milvus-standalone container, operating under the assumption that the containers milvus-standalone, milvus-etcd, and milvus-minio are already running. This prerequisite is anticipated and integrated into the KG-pipeline, ensuring the seamless execution of the solution by leveraging the presence of these specified containers.
-2. It creates a Milvus collection within a database with following schema:
+2. It creates a Milvus collection within a database with the following schema:
 ```python
 Collection(
   name=collection_name,
@@ -224,15 +226,15 @@ embedding_field = FieldSchema(
   dim=768
 )
 ```
-3. For each scraped article it extracts their id (`uri`), `title` and `abstract` and insert this into created collection
-4. Solution creates index for this collection with following parameters:
+3. For each scraped article it extracts their id (`uri`), `title`, and `abstract` and inserts this into the created collection
+4. The solution creates an index for this collection with the following parameters:
 ```json
 {
     "metric_type":"COSINE",
     "index_type":"FLAT"
 }
 ```
-5. For each article solution queries the index to find the most related to it papers. It uses following query:
+5. For each article solution queries the index to find the most related to its papers. It uses the following query:
 ```python
 collection.search(
             data=[embedding], 
