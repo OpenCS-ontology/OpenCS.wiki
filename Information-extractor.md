@@ -18,7 +18,7 @@ The solution performs the following steps on each paper:
 
 ### Languages and technologies used
 * Python: 3.10.9
-* bash
+* Shell
 * Dockerfile
 * [jq](https://jqlang.github.io/jq/): newest version possible
 * [git](https://git-scm.com/): newest version possible
