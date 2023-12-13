@@ -114,7 +114,10 @@ Note that:
 ## Developer guide
 
 ### Languages and technologies used
-
+* Python: 3.10.9
+* Shell
+* Dockerfile
+* [Elasticsearch](https://www.elastic.co/)
 ### Python libraries used
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/topical-classifier-elastic/blob/main/requirements.txt) file.
 ### Module modification guide
