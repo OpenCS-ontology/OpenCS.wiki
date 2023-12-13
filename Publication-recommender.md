@@ -86,3 +86,5 @@ Note that:
 ### Python libraries used
 
 ### Module modification guide
+
+### Communication with other KG-pipeline modules
