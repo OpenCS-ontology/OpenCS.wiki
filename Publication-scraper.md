@@ -18,3 +18,5 @@ This component is responsible for scraping information about articles from SCPE 
 ### Python libraries used
 
 ### Module modification guide
+
+### Communication with other KG-pipeline modules
