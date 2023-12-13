@@ -1,8 +1,8 @@
-## [Topical classifier](https://github.com/OpenCS-ontology/topical-classifier-elastic)
+# [Topical classifier](https://github.com/OpenCS-ontology/topical-classifier-elastic)
 This component assigns the best matching concepts from the [OpenCS ontology](https://github.com/OpenCS-ontology/OpenCS) to given scientific articles based on their titles, abstracts, and embeddings. Although the name contains the word 'classifier,' the task is unsupervised, and the solution employs the `ElasticSearch` search engine. This tool takes articles' turtle files as input and creates an `ElasticSearch` index
 that encompasses both text and vector search to identify the most relevant concepts for each paper, facilitating the association of papers with pertinent ontology terms.
 
-### Module overview
+## Module overview
 1. The solution presupposes the existence of a running ElasticSearch container on port 9200, a service facilitated by KG-pipeline orchestration. It endeavors to establish a connection with the container by attempting a GET request to localhost:9200. If this attempt proves unsuccessful, the process halts temporarily and retries after a few seconds. This delay is implemented to account for the time required by the ES container to complete its setup process.
 2. It creates `ES index` for concepts taken from `OpenCS ontology` repository using the following mapping:
 ```json
@@ -109,4 +109,12 @@ Note that:
 * The final score for the maximum of 'multi_match' queries is scaled down by a factor of 0.1. This adjustment is made because raw scores derived from text similarity aren't an optimal means of identifying the most fitting concepts, a conclusion supported by empirical evidence. The utilization of such scores is necessitated by the potential inaccuracies in embeddings for certain concepts, particularly those that are unique and lack broader or related counterparts. In such cases, 'cosine_similarity' may yield erroneously low scores, but 'multi_match' can provide a higher score if the concept is indeed referenced in the title or abstract.
 * To determine the number of concepts to be saved as related for each paper, the solution leverages the KneeLocator from the [kneed](https://kneed.readthedocs.io/en/stable/) library. This approach helps identify a suitable threshold or "knee point" in the relation scores, aiding in the determination of the optimal number of related concepts to be included in the output file.
 
-### Module output
+## Module output
+
+## Developer guide
+
+### Languages and technologies used
+
+### Python libraries used
+
+### Module modification guide
