@@ -83,7 +83,7 @@ Note that:
 
 ### Languages and technologies used
 * Python: 3.10.9
-* bash
+* Shell
 * Dockerfile
 * [Milvus: vector database](https://milvus.io/)
 * [kneed](https://kneed.readthedocs.io/en/stable/)
