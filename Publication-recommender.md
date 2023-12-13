@@ -82,7 +82,11 @@ Note that:
 ## Developer guide
 
 ### Languages and technologies used
-
+* Python: 3.10.9
+* bash
+* Dockerfile
+* [Milvus: vector database](https://milvus.io/)
+* [kneed](https://kneed.readthedocs.io/en/stable/)
 ### Python libraries used
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/publication-recommender/blob/main/requirements.txt) file.
 ### Module modification guide
