@@ -27,12 +27,12 @@ The solution requires running Docker, we recommend downloading [Docker Desktop](
 
 # Modules
 
-## [Publication scraper](Publication scraper)
+## [Publication scraper](Publication-scraper)
 
-## Information scraper
+## [Information scraper](Information-scraper)
 
-## Publication embedder
+## [Publication embedder](Publication-embedder)
 
-## Topical classifier
+## [Topical classifier](Topical-classifier)
 
-## Publication recommender
+## [Publication recommender](Publication-recommender)
