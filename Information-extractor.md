@@ -32,3 +32,5 @@ The solution performs the following steps on each paper:
 
 ### Communication with other KG-pipeline modules
 
+### Module testing
+
