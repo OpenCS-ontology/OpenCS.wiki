@@ -30,15 +30,11 @@ Here add diagram with solution design
 
 # Modules description
 
-## [Publication scraper](Publication-scraper)
-
-## [Information scraper](Information-scraper)
-
-## [Publication embedder](Publication-embedder)
-
-## [Topical classifier](Topical-classifier)
-
-## [Publication recommender](Publication-recommender)
+* [Publication scraper](Publication-scraper)
+* [Information extractor](Information-extractor)
+* [Publication embedder](Publication-embedder)
+* [Topical classifier](Topical-classifier)
+* [Publication recommender](Publication-recommender)
 
 # Developer guide
 
