@@ -17,8 +17,16 @@ The solution performs the following steps on each paper:
 ## Developer guide
 
 ### Languages and technologies used
-
+* Python: 3.10.9
+* bash
+* Dockerfile
+* [jq](https://jqlang.github.io/jq/): newest version possible
+* [git](https://git-scm.com/): newest version possible
+* [Grobid](https://github.com/kermitt2/grobid_client_python) 
 ### Python libraries used
+* [rdflib](https://rdflib.readthedocs.io/en/stable/): newest version possible
+* [xmltodict](https://pypi.org/project/xmltodict/0.6.0/): newest version possible
+* [rapidfuzz](https://github.com/maxbachmann/RapidFuzz): newest version possible
 
 ### Module modification guide
 
