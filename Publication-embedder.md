@@ -27,6 +27,10 @@ Embedding vectors are created using [allenai specter2](https://huggingface.co/al
 ## Developer guide
 
 ### Languages and technologies used
+* Python: 3.10.9
+* bash
+* Dockerfile
+* [allenai specter2 aug 2023 refresh base model](https://huggingface.co/allenai/specter2_aug2023refresh_base)
 
 ### Python libraries used
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/publication-embeddings/blob/main/requirements.txt) file.
