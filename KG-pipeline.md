@@ -24,8 +24,11 @@ The solution requires running Docker, we recommend downloading [Docker Desktop](
    - `issue_numbers` is a string consisting of SCPE archive issues you want to process in a form of numbers separated by commas (e.g. "1,2,3")
 4. After pipeline run, the final Knowledge Grap will be available at ....
 
+# Solution schema
 
-# Modules
+
+
+# Modules description
 
 ## [Publication scraper](Publication-scraper)
 
