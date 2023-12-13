@@ -15,7 +15,7 @@ The solution requires running Docker, we recommend downloading [Docker Desktop](
 3. run `git clone https://github.com/OpenCS-ontology/kg-pipeline`
 
 
-# Usage
+# User guide
 1. Make sure your working directory is set to `kg-pipeline` repository folder
 2. Make sure Docker Desktop is running (if you are on Windows we recommend using [WSL](https://learn.microsoft.com/en-us/windows/wsl/install))
 3. Run `bash ./run_project.sh  csis_volumes=volume_numbers scpe_issues=issue_numbers`, where:
