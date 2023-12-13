@@ -31,3 +31,5 @@ Embedding vectors are created using [allenai specter2](https://huggingface.co/al
 ### Python libraries used
 
 ### Module modification guide
+
+### Communication with other KG-pipeline modules
