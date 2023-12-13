@@ -21,3 +21,5 @@ The libraries and their respective versions used in this project are outlined in
 ### Module modification guide
 
 ### Communication with other KG-pipeline modules
+
+### Module testing
