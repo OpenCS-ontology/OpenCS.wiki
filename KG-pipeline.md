@@ -42,9 +42,14 @@ Here add diagram with solution design
 
 # Developer guide
 
-## Languages and technologies used
-This specific orchestration module exclusively employs [Docker Compose](https://docs.docker.com/compose/) for its functionalities. Comprehensive details about the specific libraries and technologies utilized in KG-pipeline modules can be found in their respective wiki pages, referenced in the preceding section.
-
-## Python libraries used
+## Languages, libraries and technologies used
+This specific orchestration module exclusively employs [Docker Compose](https://docs.docker.com/compose/) and bash for its functionalities. Comprehensive details about the specific libraries and technologies utilized in KG-pipeline modules can be found in their respective wiki pages, referenced in the preceding section.
 
 ## Module modification guide
+In order to modify majority of KG-pipeline it is the best to refer to developer guides in specific module. However, if there is a need to customize the entire pipeline orchestration, an analysis of the following components is recommended:
+* [run_project.sh](https://github.com/OpenCS-ontology/kg-pipeline/blob/main/run_project.sh) script which plays a crucial role in activating Docker Compose and executing the main scripts within the containers,
+* [compose.yaml](https://github.com/OpenCS-ontology/kg-pipeline/blob/main/compose.yaml) which is a Composer configuration file responsible for setting up containers and volumes.
+
+For instance, when incorporating a new module into the pipeline, it is vital to follow these steps:
+* update `compose.yaml`: Integrate the new module's Docker container into the `compose.yaml` file, specifying any required volumes.
+* modify `run_project.sh`: Include a `docker run` line within `run_project.sh` to execute a script inside the newly added container. This script should encompass all the functionalities desired for the new module.
