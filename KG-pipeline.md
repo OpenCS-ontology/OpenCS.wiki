@@ -26,7 +26,7 @@ The solution requires running Docker, we recommend downloading [Docker Desktop](
 
 # Solution schema
 
-
+TODO: Add diagram with solution design
 
 # Modules description
 
