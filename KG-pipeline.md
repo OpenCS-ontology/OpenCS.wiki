@@ -39,3 +39,11 @@ Here add diagram with solution design
 ## [Topical classifier](Topical-classifier)
 
 ## [Publication recommender](Publication-recommender)
+
+# Developer guide
+
+## Languages and technologies used
+
+## Python libraries used
+
+## Module modification guide
