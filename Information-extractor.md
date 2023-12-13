@@ -22,3 +22,5 @@ The solution performs the following steps on each paper:
 
 ### Module modification guide
 
+### Communication with other KG-pipeline modules
+
