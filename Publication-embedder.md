@@ -1,7 +1,7 @@
-## [Publication embedder](https://github.com/OpenCS-ontology/publication-embeddings)
+# [Publication embedder](https://github.com/OpenCS-ontology/publication-embeddings)
 This component creates embeddings for abstracts and titles of academic research papers. It takes the articles' Turtle files and enriches them with embedding vectors. Additionally, this module generates embeddings for keywords extracted from the OpenCS ontology and saves them in JSON format.
 
-### Module overview
+## Module overview
 For each input article following operations are executed:
 1. Extract the article title and abstract from its Turtle file
 2. Create a single embedding vector using title and abstract using [allenai specter2](https://huggingface.co/allenai/specter2_aug2023refresh_base) model for longer sequences.
@@ -20,6 +20,14 @@ After that our solution splits concepts from [OpenCS ontology](https://github.co
 ```
 Embedding vectors are created using [allenai specter2](https://huggingface.co/allenai/specter2_aug2023refresh_base) model for short sequences
 
-### Module output
+## Module output
 
 <img src="https://github.com/OpenCS-ontology/OpenCS/assets/72312243/3338dc6f-38c5-4495-ba09-257674b031eb" width=30% height=30%>
+
+## Developer guide
+
+### Languages and technologies used
+
+### Python libraries used
+
+### Module modification guide
