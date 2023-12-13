@@ -1,7 +1,7 @@
-## [Publication recommender](https://github.com/OpenCS-ontology/publication-recommender)
+# [Publication recommender](https://github.com/OpenCS-ontology/publication-recommender)
 This component is responsible for finding similar articles based on their embeddings. It also merges the articles' Turtle files into one knowledge graph. The component takes articles' Turtle files with embeddings as input and creates a Turtle file linking similar papers and a folder with a merged knowledge graph.
 
-### Module overview
+## Module overview
 1. The solution establishes a connection to the milvus-standalone container, operating under the assumption that the containers milvus-standalone, milvus-etcd, and milvus-minio are already running. This prerequisite is anticipated and integrated into the KG-pipeline, ensuring the seamless execution of the solution by leveraging the presence of these specified containers.
 2. It creates a Milvus collection within a database with the following schema:
 ```python
@@ -77,4 +77,12 @@ Note that:
 * organizations
 * other information
 
-### Module output
+## Module output
+
+## Developer guide
+
+### Languages and technologies used
+
+### Python libraries used
+
+### Module modification guide
