@@ -43,6 +43,7 @@ Here add diagram with solution design
 # Developer guide
 
 ## Languages and technologies used
+This specific orchestration module exclusively employs [Docker Compose](https://docs.docker.com/compose/) for its functionalities. Comprehensive details about the specific libraries and technologies utilized in KG-pipeline modules can be found in their respective wiki pages, referenced in the preceding section.
 
 ## Python libraries used
 
