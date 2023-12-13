@@ -28,7 +28,7 @@ Embedding vectors are created using [allenai specter2](https://huggingface.co/al
 
 ### Languages and technologies used
 * Python: 3.10.9
-* bash
+* Shell
 * Dockerfile
 * [allenai specter2 aug 2023 refresh base model](https://huggingface.co/allenai/specter2_aug2023refresh_base)
 
