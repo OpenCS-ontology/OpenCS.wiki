@@ -39,7 +39,7 @@ Here add diagram with solution design
 # Developer guide
 
 ## Languages, libraries and technologies used
-This specific orchestration module exclusively employs [Docker Compose](https://docs.docker.com/compose/) and bash for its functionalities. Comprehensive details about the specific libraries and technologies utilized in KG-pipeline modules can be found in their respective wiki pages, referenced in the preceding section.
+This specific orchestration module exclusively employs [Docker Compose](https://docs.docker.com/compose/) and Shell language for its functionalities. Comprehensive details about the specific libraries and technologies utilized in KG-pipeline modules can be found in their respective wiki pages, referenced in the preceding section.
 
 ## Module modification guide
 In order to modify majority of KG-pipeline it is the best to refer to developer guides in specific module. However, if there is a need to customize the entire pipeline orchestration, an analysis of the following components is recommended:
