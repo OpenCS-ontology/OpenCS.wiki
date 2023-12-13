@@ -84,7 +84,7 @@ Note that:
 ### Languages and technologies used
 
 ### Python libraries used
-
+The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/publication-recommender/blob/main/requirements.txt) file.
 ### Module modification guide
 
 ### Communication with other KG-pipeline modules
