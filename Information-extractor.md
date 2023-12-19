@@ -29,8 +29,15 @@ The solution performs the following steps on each paper:
 * [rapidfuzz](https://github.com/maxbachmann/RapidFuzz): newest version possible
 
 ### Module modification guide
+In the realm of potential modifications, the following files stand out as central to the module's functionality:
+* `fig_tab_ie.py` - Python file, responsible for extracting crucial information from input PDF files, consider expanding the scope by incorporating data from the GROBID output XML file. To achieve this, it is recommended to implement a custom function. This function should take the graph and the relevant XML file as inputs, integrate the additional information into the graph, and finally, return the updated graph. Place this custom function after the section that extracts XML data from PDFs to ensure a systematic flow in the information extraction process.
+* `merge_ttle_files.py` - This Python file is responsible for merging input Turtle files from certain scientific papers with Turtle files generated within this module. Within this module, you have the flexibility to modify either the method of merging Turtle files, specifically the merge_ttl function, or the process of identifying corresponding input and output Turtle files, as indicated by the for loops inside the main function.
+* `container_run.sh` - The shell script, container_run.sh, runs important scripts in sequence, handling tasks like data extraction and Turtle file merging. It's not expected to change unless someone wants to modify the main functionalities of this module. In such cases, it's suggested to add a new Python file with the necessary functionality and call it from within the shell script.
 
 ### Communication with other KG-pipeline modules
-
+This module integrates with other components of KG-pipeline through Docker volumes. It efficiently utilizes the following volumes:
+* `ttl_folder` volume for storing input Turtle files. Folder undergoes clearing before every run, ensuring that previously processed data is not reprocessed.
+* `pdf_folder` volume for storing input PDF files. Folder undergoes clearing before every run, ensuring that previously processed data is not reprocessed.
+* `ttl_files_for_every_run` volume for storing output Turtle files. This folder is not cleared before each run to preserve every file processed by specific users across multiple runs and offer continuity and accessibility to historical data.
 ### Module testing
 
