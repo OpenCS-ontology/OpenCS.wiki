@@ -36,8 +36,8 @@ In the realm of potential modifications, the following files stand out as centra
 
 ### Communication with other KG-pipeline modules
 This module integrates with other components of KG-pipeline through Docker volumes. It efficiently utilizes the following volumes:
-* `ttl_folder` volume for storing input Turtle files. Folder undergoes clearing before every run, ensuring that previously processed data is not reprocessed. These Turtle files are taken from [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-embedder)
-* `pdf_folder` volume for storing input PDF files. Folder undergoes clearing before every run, ensuring that previously processed data is not reprocessed. These PDF files are taken from [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-embedder)
+* `ttl_folder` volume for storing input Turtle files. Folder undergoes clearing before every run, ensuring that previously processed data is not reprocessed. These Turtle files are taken from [Publication scraper](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-scraper)
+* `pdf_folder` volume for storing input PDF files. Folder undergoes clearing before every run, ensuring that previously processed data is not reprocessed. These PDF files are taken from [Publication scraper](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-scraper)
 * `ttl_files_for_every_run` volume for storing output Turtle files. This folder is not cleared before each run to preserve every file processed by specific users across multiple runs and offer continuity and accessibility to historical data. These Turtle files are then further processed by [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-embedder)
 ### Module testing
 Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps:
