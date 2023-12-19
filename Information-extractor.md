@@ -41,9 +41,31 @@ This module integrates with other components of KG-pipeline through Docker volum
 * `ttl_files_for_every_run` volume for storing output Turtle files. This folder is not cleared before each run to preserve every file processed by specific users across multiple runs and offer continuity and accessibility to historical data.
 ### Module testing
 Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps:
-TU OBRAZEK
+
+![test_flow](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/fdb852a9-629a-4bad-9f66-8ab6b0970bd7)
 
 #### build-and-push-image
-![build_and_push_image](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/3df81b34-026f-49f9-953a-3d76418ca945)
-#### container-test
+This step is responsible for building image for this module and pushing it to Github image
+repository. This repository serves as the source from which we download the image during the KG-pipeline run. Step will only succeed when the Dockerfile is specified correctly, so it's also a crucial test for this component. The following jobs are executed as part of this step:
+* Set up job
+* Checkout repository
+* Log in to the Container registry
+* Extract metadata (tags, labels) for Docker
+* Build and push Docker image
+* Post build and push Docker image
+* Post log in to the container registry
+* Post checkout repository
+* Complete job
 
+#### container-test
+This step is responsible for creating test environment, running test script and cleaning environment
+after the tests are completed.
+* Set up job
+* Checkout code
+* Set up containers
+* Check if container runs properly
+* Clean up
+* Post checkout code
+* complete job
+
+The step labeled `Check if container runs properly` contains the primary test script. It executes the container on a test paper, verifying the capability to scrape pages from the archives. Subsequently, it stores the scraped data and conducts the necessary data transformation for each paper. Finally, it assesses whether the graph generated from the test paper is isomorphic to a correct solution tailored for that specific paper.
