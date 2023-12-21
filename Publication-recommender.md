@@ -90,7 +90,9 @@ Note that:
 ### Python libraries used
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/publication-recommender/blob/main/requirements.txt) file.
 ### Module modification guide
-
+In the realm of potential modifications, the following files stand out as central to the module's functionality:
+* `similar_papers.py`
+* `merge_graphs.py`
 ### Communication with other KG-pipeline modules
 
 ### Module testing
