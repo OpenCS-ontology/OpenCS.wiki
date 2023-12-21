@@ -1,3 +1,4 @@
+
 # [Publication embedder](https://github.com/OpenCS-ontology/publication-embeddings)
 This component creates embeddings for abstracts and titles of academic research papers. It takes the articles' Turtle files and enriches them with embedding vectors. Additionally, this module generates embeddings for keywords extracted from the OpenCS ontology and saves them in JSON format.
 
@@ -44,3 +45,35 @@ This module integrates with other components of KG-pipeline through Docker volum
 * `concepts_embeddings` volume used for storing JSON files containing information (such as prefered label or embedding vector) about OPENCS ontology concepts. These concepts are then further processed by [Topical classifier](https://github.com/OpenCS-ontology/OpenCS/wiki/Topical-classifier)
 * `embedded_ttls` volume used for storing output Turtles containg embedding vectors. These Turtle files are then further processed by [Topical classifier](https://github.com/OpenCS-ontology/OpenCS/wiki/Topical-classifier)
 ### Module testing
+Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps:
+![embedder_test](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/bc8654ec-4d2f-40de-b197-9bcaee0d860f)
+
+#### build-and-push-image
+This step is responsible for building image for this module and pushing it to Github image repository. This repository serves as the source from which we download the image during the KG-pipeline run. Step will only succeed when the Dockerfile is specified correctly, so it's also a crucial test for this component. The following jobs are executed as part of this step:
+* Set up job
+* Checkout repository
+* Log in to the Container registry
+* Extract metadata (tags, labels) for Docker
+* Build and push Docker image
+* Post build and push Docker image
+* Post log in to the container registry
+* Post checkout repository
+* Complete job
+
+#### container-test
+This step is responsible for creating test environment, running test script and cleaning environment after the tests are completed.
+* Set up job
+* Checkout code
+* Set up containers
+* Check if paper embedding runs properly
+* Check if concept embedding runs properly
+* Clean up
+* Post checkout code
+* complete job
+
+Container test directory in this module contains an input Turtle file from the
+previous module, a true output file generated with a validated version of this module, compare script
+for embeddings and shell scripts for organizing the work. They run (in `Check if paper embedding runs properly` step) the embed papers script on the input file and embed concepts script on one batch. For embeddings, the compare script then checks if
+the output generated after changes to the module is similar (identical up to 3 digits) to the true output.
+It cannot always be identical because of the underlying model which is why this is implemented. For
+the concepts, assert statements check if the most important objects are valid (test run in `Check if concept embedding runs properly` step).
