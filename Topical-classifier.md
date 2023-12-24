@@ -125,7 +125,8 @@ In the realm of potential modifications, the following files stand out as centra
 * `pipeline.py`
 ### Communication with other KG-pipeline modules
 This module integrates with other components of KG-pipeline through Docker volumes. It efficiently utilizes the following volumes:
-
+* `embedded_ttls`
+* `concepts_embeddings`
 ### Module testing
 Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps:
 ![topical_tests](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/59e37249-0e1f-423d-8d2d-617bfaed7fff)
@@ -141,6 +142,8 @@ This step is responsible for creating test environment, running test script and 
 * Clean up
 * Post checkout code
 * Complete job
+
+The critical step in this process is the Check if container runs properly stage. It executes the module using a set of test concepts and Turtle files, actively verifying whether the most crucial outputs are within the expected format or range throughout the execution.
 
 #### build-and-push-image
 
