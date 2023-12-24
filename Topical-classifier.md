@@ -125,8 +125,13 @@ In the realm of potential modifications, the following files stand out as centra
 * `pipeline.py`
 ### Communication with other KG-pipeline modules
 This module integrates with other components of KG-pipeline through Docker volumes. It efficiently utilizes the following volumes:
-* `embedded_ttls`
-* `concepts_embeddings`
+* `embedded_ttls` volume used for storing input Turtles containing embedding vectors taken from [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-embedder) module. After modifications made to these files within this module, they are used as an input in [Publication recommender](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-recommender)
+* `concepts_embeddings` volume used for storing JSON files containing information (such as prefered label or embedding vector) about OPENCS ontology concepts. These concepts are taken from [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-embedder)
+
+This module utilizes Elasticsearch for conducting concept matching with papers, and for this purpose, it collaborates with:
+* elasticsearch container (docker.elastic.co/elasticsearch/elasticsearch:7.12.1)
+
+It connects to ES container utilizing Python API `elasticsearch`. 
 ### Module testing
 Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps:
 ![topical_tests](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/59e37249-0e1f-423d-8d2d-617bfaed7fff)
