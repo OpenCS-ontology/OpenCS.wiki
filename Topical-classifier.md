@@ -122,7 +122,7 @@ Note that:
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/topical-classifier-elastic/blob/main/requirements.txt) file.
 ### Module modification guide
 In the realm of potential modifications, the following files stand out as central to the module's functionality:
-* `pipeline.py`
+* `pipeline.py` - This Python module serves as the central core of the overall functionality. It extracts embedding vectors for papers and concepts, establishes an Elasticsearch index from concepts for querying papers, and subsequently matches the most relevant concepts with articles. While it's not recommended to alter core functionalities such as Elasticsearch usage, you have the flexibility to modify certain query parameters. For example, you can adjust the query itself, stored in the get_query function, or modify the number of related concepts to be added to the final output, as defined in the find_n_best function.
 ### Communication with other KG-pipeline modules
 This module integrates with other components of KG-pipeline through Docker volumes. It efficiently utilizes the following volumes:
 * `embedded_ttls` volume used for storing input Turtles containing embedding vectors taken from [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-embedder) module. After modifications made to these files within this module, they are used as an input in [Publication recommender](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-recommender)
