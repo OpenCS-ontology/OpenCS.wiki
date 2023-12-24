@@ -93,6 +93,45 @@ The libraries and their respective versions used in this project are outlined in
 In the realm of potential modifications, the following files stand out as central to the module's functionality:
 * `similar_papers.py` - This Python script finds and saves similar papers for each article using the Milvus vector database. It compares embedding vectors for articles, employing cosine similarity to identify the most related papers. Results are saved in a separate file. Several modifications can be made, such as changing the database (which requires redefining vector storage), modifying the vector comparison metric (adjusting the index_params variable), altering the results' saving method, or customizing the displayed results in the loop iterating over input Turtle files.
 * `merge_graphs.py` - This Python script is responsible for the final graph creation. Turtle files from each processed paper and consolidates them into files that define the knowledge graph. The final graph is partitioned into multiple files, each dedicated to distinct areas such as authors, bibliography, etc. For those desiring a different segmentation of the final graph, modifications can be introduced within the loop responsible for dividing files and storing information for a specified subject. It's crucial to save the modified file with a new subject and an appropriate name to reflect these changes effectively.
-### Communication with other KG-pipeline modules
 
+### Communication with other KG-pipeline modules
+This module integrates with other components of KG-pipeline through Docker volumes. It efficiently utilizes the following volumes:
+* embedded_ttls: volume used for storing input Turtles containing embedding vectors taken from [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-embedder) module.
+
+This module is dependent on the Milvus database, requiring the simultaneous operation of the following containers within a shared network:
+* `milvus etcd` (quay.io/coreos/etcd:v3.5.5)
+* `milvus minio` (minio/minio:RELEASE.2023-03-20T20-16-18Z)
+* `milvus standalone` (milvusdb/milvus:v2.3.3)
+
+This module connects to this network using a Python API `pymilvus`
 ### Module testing
+Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps: 
+![recommender_test](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/9c521b98-857a-422a-9881-4c035df806b3)
+
+#### container-test
+This step is responsible for creating test environment, running test script and cleaning environment after the tests are completed.
+
+* Set up job
+* Checkout repository
+* Set up Docker Compose
+* Build and run containers
+* Wait for services to start
+* Check if container runs properly
+* Stop and remove containers
+* Post checkout Repository
+* Complete job
+
+The most important step here is `Check if container runs properly`. It runs `similar_papers.py` and `merge_graphs.py` on a sample of test files and checks whetever some output values are in proper range, type, etc. 
+
+#### build-and-push-image
+This step is responsible for building image for this module and pushing it to Github image repository. This repository serves as the source from which we download the image during the KG-pipeline run. Step will only succeed when the Dockerfile is specified correctly, so it's also a crucial test for this component. The following jobs are executed as part of this step:
+
+* Set up job
+* Checkout repository
+* Log in to the Container registry
+* Extract metadata (tags, labels) for Docker
+* Build and push Docker image
+* Post build and push Docker image
+* Post log in to the container registry
+* Post checkout repository
+* Complete job
