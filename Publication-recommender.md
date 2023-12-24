@@ -91,8 +91,8 @@ Note that:
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/publication-recommender/blob/main/requirements.txt) file.
 ### Module modification guide
 In the realm of potential modifications, the following files stand out as central to the module's functionality:
-* `similar_papers.py`
-* `merge_graphs.py`
+* `similar_papers.py` - This Python script finds and saves similar papers for each article using the Milvus vector database. It compares embedding vectors for articles, employing cosine similarity to identify the most related papers. Results are saved in a separate file. Several modifications can be made, such as changing the database (which requires redefining vector storage), modifying the vector comparison metric (adjusting the index_params variable), altering the results' saving method, or customizing the displayed results in the loop iterating over input Turtle files.
+* `merge_graphs.py` - This Python script is responsible for the final graph creation. Turtle files from each processed paper and consolidates them into files that define the knowledge graph. The final graph is partitioned into multiple files, each dedicated to distinct areas such as authors, bibliography, etc. For those desiring a different segmentation of the final graph, modifications can be introduced within the loop responsible for dividing files and storing information for a specified subject. It's crucial to save the modified file with a new subject and an appropriate name to reflect these changes effectively.
 ### Communication with other KG-pipeline modules
 
 ### Module testing
