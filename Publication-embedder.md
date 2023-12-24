@@ -43,7 +43,7 @@ In the realm of potential modifications, the following files stand out as centra
 This module integrates with other components of KG-pipeline through Docker volumes. It efficiently utilizes the following volumes:
 * `ttl_files_for_every_run` volume for storing input Turtle files. This folder is not cleared before each run to preserve every file processed by specific users across multiple runs and offer accessibility to historical data in order to match it with data from newest runs. These Turtle files are taken from [Information extractor](https://github.com/OpenCS-ontology/OpenCS/wiki/Information-extractor)
 * `concepts_embeddings` volume used for storing JSON files containing information (such as prefered label or embedding vector) about OPENCS ontology concepts. These concepts are then further processed by [Topical classifier](https://github.com/OpenCS-ontology/OpenCS/wiki/Topical-classifier)
-* `embedded_ttls` volume used for storing output Turtles containg embedding vectors. These Turtle files are then further processed by [Topical classifier](https://github.com/OpenCS-ontology/OpenCS/wiki/Topical-classifier)
+* `embedded_ttls` volume used for storing output Turtles containing embedding vectors. These Turtle files are then further processed by [Topical classifier](https://github.com/OpenCS-ontology/OpenCS/wiki/Topical-classifier)
 ### Module testing
 Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps:
 ![embedder_test](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/bc8654ec-4d2f-40de-b197-9bcaee0d860f)
