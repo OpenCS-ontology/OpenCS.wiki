@@ -43,7 +43,7 @@ This step is responsible for creating test environment, running test script and 
 * Post checkout code
 * Complete job
 
-The step labeled `Check if container runs properly` contains the primary test script. It executes the container on a test paper, verifying the capability to scrape pages from the archives. Subsequently, it stores the scraped data and conducts the necessary data transformation for each paper. Finally, it assesses whether the graph generated from the test paper is isomorphic to a correct solution tailored for that specific paper.
+The step labeled `Check if container runs properly` contains the primary test script. It executes the container on a sample of test papers, verifying the capability to scrape pages from the archives. Subsequently, it stores the scraped data and conducts the necessary data transformation for each paper. Finally, it assesses whether the graph generated from the test paper is isomorphic to a correct solution tailored for that specific paper.
 
 #### build-and-push-image
 This step is responsible for building image for this module and pushing it to Github image repository. This repository serves as the source from which we download the image during the KG-pipeline run. Step will only succeed when the Dockerfile is specified correctly, so it's also a crucial test for this component. The following jobs are executed as part of this step:
