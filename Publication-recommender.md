@@ -96,7 +96,7 @@ In the realm of potential modifications, the following files stand out as centra
 
 ### Communication with other KG-pipeline modules
 This module integrates with other components of KG-pipeline through Docker volumes. It efficiently utilizes the following volumes:
-* embedded_ttls: volume used for storing input Turtles containing embedding vectors taken from [Publication embedder](https://github.com/OpenCS-ontology/OpenCS/wiki/Publication-embedder) module.
+* `embedded_ttls`: volume used for storing input Turtles containing embedding vectors taken from [Topical classifier](https://github.com/OpenCS-ontology/OpenCS/wiki/Topical-classifier) module.
 
 This module is dependent on the Milvus database, requiring the simultaneous operation of the following containers within a shared network:
 * `milvus etcd` (quay.io/coreos/etcd:v3.5.5)
