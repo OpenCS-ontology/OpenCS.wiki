@@ -121,7 +121,38 @@ Note that:
 ### Python libraries used
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/topical-classifier-elastic/blob/main/requirements.txt) file.
 ### Module modification guide
-
+In the realm of potential modifications, the following files stand out as central to the module's functionality:
+* `pipeline.py`
 ### Communication with other KG-pipeline modules
+This module integrates with other components of KG-pipeline through Docker volumes. It efficiently utilizes the following volumes:
 
 ### Module testing
+Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps:
+![topical_tests](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/59e37249-0e1f-423d-8d2d-617bfaed7fff)
+
+#### container-test
+
+This step is responsible for creating test environment, running test script and cleaning environment after the tests are completed.
+
+* Set up job
+* Checkout code
+* Set up containers
+* Check if container runs properly
+* Clean up
+* Post checkout code
+* Complete job
+
+#### build-and-push-image
+
+This step is responsible for building image for this module and pushing it to Github image repository. This repository serves as the source from which we download the image during the KG-pipeline run. Step will only succeed when the Dockerfile is specified correctly, so it's also a crucial test for this component. The following jobs are executed as part of this step:
+
+* Set up job
+* Checkout repository
+* Log in to the Container registry
+* Extract metadata (tags, labels) for Docker
+* Build and push Docker image
+* Post build and push Docker image
+* Post log in to the container registry
+* Post checkout repository
+* Complete job
+
