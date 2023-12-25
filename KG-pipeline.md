@@ -7,16 +7,21 @@ a single shell file that is stored within this repository. The solution consists
 
 
 # Requirements
-To use our solution, we recommend a Linux system or installing WSL on Windows. The solution relies on Docker containers, making it essential to have a running Docker engine. For optimal performance, we recommend installing [Docker Desktop](https://docs.docker.com/desktop/). To ensure smooth operation, it is advised to allocate at least 30 GB of disk space for the Docker Desktop installation, as the containers for the modules will be stored there. There is no need for a specific Python version or the download of any libraries, as the entire environment for each pipeline component will be set up inside their respective containers. Users are not required to perform any additional configurations before running our solution; everything will be automated for them.
+To use our solution, we recommend a Linux system or installing [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) on Windows. The solution relies on Docker containers, making it essential to have a running Docker engine. For optimal performance, we recommend installing [Docker Desktop](https://docs.docker.com/desktop/). To ensure smooth operation, it is advised to allocate at least 30 GB of disk space for the Docker Desktop installation, as the containers for the modules will be stored there. There is no need for a specific Python version or the download of any libraries, as the entire environment for each pipeline component will be set up inside their respective containers. Users are not required to perform any additional configurations before running our solution; everything will be automated for them.
 
 # Instalation
 1. Set your working directory to the location where you want to download this repository.
 3. run `git clone https://github.com/OpenCS-ontology/kg-pipeline`
 
+1. Open Linux/WSL terminal,
+2. choose the directory where you want to store the main pipeline repository and `cd` to it,
+3. run `git clone https://github.com/OpenCS-ontology/kg-pipeline` to clone the main pipeline repository
+4. run `cd kg-pipeline`
+5. Download Docker Desktop from the [official page](https://www.docker.com/products/docker-desktop/) and follow the installation guide
 
 # User guide
 1. Make sure your working directory is set to `kg-pipeline` repository folder
-2. Make sure Docker Desktop is running (if you are on Windows we recommend using [WSL](https://learn.microsoft.com/en-us/windows/wsl/install))
+2. Make sure Docker Desktop is running
 3. Run `bash ./run_project.sh  csis_volumes=volume_numbers scpe_issues=issue_numbers`, where:
    
    - `volume_numbers` is a string consisting of CSIS archive volumes you want to process in a form of numbers separated by commas (e.g. "1,2,3") 
