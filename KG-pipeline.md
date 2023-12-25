@@ -26,7 +26,17 @@ To use our solution, we recommend a Linux system or installing [WSL](https://lea
    
    - `volume_numbers` is a string consisting of CSIS archive volumes you want to process in a form of numbers separated by commas (e.g. "1,2,3"). If you don't specify this variable, every volume from archive web page will be taken for the final graph. 
    - `issue_numbers` is a string consisting of SCPE archive issues you want to process in a form of numbers separated by commas (e.g. "1,2,3"). If you don't specify this variable, every issue from archive web page will be taken for the final graph.
-4. After pipeline run, the final Knowledge Grap will be available at ....
+
+After invoking this function, containers will be initialized. This process that might take a dozen minutes on a slower device. Following initialization, the pipeline will process the provided papers, and the final knowledge graph will be visible within the container of the Publication Recommender module in a folder........ Due to the file size limitations we divide a Turtle file containing the final graph into few sub-files describing information about:
+* articles,
+* authors,
+* bibliography,
+* conference papers,
+* papers
+* organizations
+* other entities
+
+To download these files to your local device, you can simply right-click each file and choose the save option.
 
 # Solution schema
 
