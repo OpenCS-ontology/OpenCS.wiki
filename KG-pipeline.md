@@ -7,8 +7,7 @@ a single shell file that is stored within this repository. The solution consists
 
 
 # Requirements
-The solution requires running Docker, we recommend downloading [Docker Desktop](https://docs.docker.com/desktop/)
-
+To use our solution, we recommend a Linux system or installing WSL on Windows. The solution relies on Docker containers, making it essential to have a running Docker engine. For optimal performance, we recommend installing [Docker Desktop](https://docs.docker.com/desktop/). To ensure smooth operation, it is advised to allocate at least 30 GB of disk space for the Docker Desktop installation, as the containers for the modules will be stored there. There is no need for a specific Python version or the download of any libraries, as the entire environment for each pipeline component will be set up inside their respective containers. Users are not required to perform any additional configurations before running our solution; everything will be automated for them.
 
 # Instalation
 1. Set your working directory to the location where you want to download this repository.
