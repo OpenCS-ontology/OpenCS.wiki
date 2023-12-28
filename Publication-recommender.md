@@ -83,10 +83,9 @@ Note that:
 
 ### Languages and technologies used
 * Python: 3.10.9
-* Shell
-* Dockerfile
+* Bash: 5.1.16(1)-release
 * [Milvus: vector database](https://milvus.io/)
-* [kneed](https://kneed.readthedocs.io/en/stable/)
+* [kneed](https://kneed.readthedocs.io/en/stable/): 0.8.5 
 ### Python libraries used
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/publication-recommender/blob/main/requirements.txt) file.
 ### Module modification guide
