@@ -21,7 +21,7 @@ The solution performs the following steps on each paper:
 * Bash: 5.1.16(1)-release
 * [jq](https://jqlang.github.io/jq/): 1.6-2.1ubuntu3
 * [git](https://git-scm.com/): 2.34.1
-* Docker engine: 24.0.6
+* [Docker engine](https://docs.docker.com/engine/install/): 24.0.6
 * [Grobid](https://github.com/kermitt2/grobid_client_python) 
 ### Python libraries used
 * [rdflib](https://rdflib.readthedocs.io/en/stable/): 6.2.0
