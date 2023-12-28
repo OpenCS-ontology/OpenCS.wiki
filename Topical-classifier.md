@@ -115,8 +115,8 @@ Note that:
 
 ### Languages and technologies used
 * Python: 3.10.9
-* Shell
-* Dockerfile
+* Bash: 5.1.16(1)-release
+* [Docker engine](https://docs.docker.com/engine/install/): 24.0.6
 * [Elasticsearch](https://www.elastic.co/)
 ### Python libraries used
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/topical-classifier-elastic/blob/main/requirements.txt) file.
