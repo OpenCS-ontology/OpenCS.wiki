@@ -18,15 +18,14 @@ The solution performs the following steps on each paper:
 
 ### Languages and technologies used
 * Python: 3.10.9
-* Shell
-* Dockerfile
-* [jq](https://jqlang.github.io/jq/): newest version possible
-* [git](https://git-scm.com/): newest version possible
+* Bash: 5.1.16(1)-release
+* [jq](https://jqlang.github.io/jq/): 1.6-2.1ubuntu3
+* [git](https://git-scm.com/): 2.34.1
 * [Grobid](https://github.com/kermitt2/grobid_client_python) 
 ### Python libraries used
-* [rdflib](https://rdflib.readthedocs.io/en/stable/): newest version possible
-* [xmltodict](https://pypi.org/project/xmltodict/0.6.0/): newest version possible
-* [rapidfuzz](https://github.com/maxbachmann/RapidFuzz): newest version possible
+* [rdflib](https://rdflib.readthedocs.io/en/stable/): 6.2.0
+* [xmltodict](https://pypi.org/project/xmltodict/0.6.0/): 0.13.0
+* [rapidfuzz](https://github.com/maxbachmann/RapidFuzz): 3.5.2
 
 ### Module modification guide
 In the realm of potential modifications, the following files stand out as central to the module's functionality:
