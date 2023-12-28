@@ -84,6 +84,7 @@ Note that:
 ### Languages and technologies used
 * Python: 3.10.9
 * Bash: 5.1.16(1)-release
+* [Docker engine](https://docs.docker.com/engine/install/): 24.0.6
 * [Milvus: vector database](https://milvus.io/)
 * [kneed](https://kneed.readthedocs.io/en/stable/): 0.8.5 
 ### Python libraries used
