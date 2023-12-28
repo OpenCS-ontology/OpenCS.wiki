@@ -15,7 +15,7 @@ This component is responsible for scraping information about articles from SCPE 
 
 ### Languages and technologies used
 * Python: 3.10.9
-* Dockerfile
+* [Docker engine](https://docs.docker.com/engine/install/): 24.0.6
 ### Python libraries used
 The libraries and their respective versions used in this project are outlined in the [requirements.txt](https://github.com/OpenCS-ontology/publication-scraper/blob/main/requirements.txt) file.
 ### Module modification guide
