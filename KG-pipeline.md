@@ -52,8 +52,17 @@ Here add diagram with solution design
 
 # Developer guide
 
-## Languages, libraries and technologies used
-This specific orchestration module exclusively employs [Docker Compose](https://docs.docker.com/compose/) and Shell language for its functionalities. Comprehensive details about the specific libraries and technologies utilized in KG-pipeline modules can be found in their respective wiki pages, referenced in the preceding section.
+## Environment
+Environment configuration:
+* (recommendation) use Linux system or [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) while using Windows,
+* have at least 30 GB of free disk space
+Requirements:
+* Bash: 5.1.16(1)-release
+* Docker engine: 24.0.6, download one of the following:
+  * [Docker Desktop](https://www.docker.com/products/docker-desktop/) from the official page 7 following the installation guide (recommended if
+you want UI for containers),
+  * [Docker engine](https://docs.docker.com/engine/install/ubuntu/) from the official page 8 following the installation guide.
+* git: 2.34.1
 
 ## Module modification guide
 In order to modify majority of KG-pipeline it is the best to refer to developer guides in specific module. However, if there is a need to customize the entire pipeline orchestration, an analysis of the following components is recommended:
