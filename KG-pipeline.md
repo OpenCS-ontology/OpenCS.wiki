@@ -56,6 +56,7 @@ Here add diagram with solution design
 Environment configuration:
 * (recommendation) use Linux system or [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) while using Windows,
 * have at least 30 GB of free disk space
+
 Requirements:
 * Bash: 5.1.16(1)-release
 * Docker engine: 24.0.6, download one of the following:
