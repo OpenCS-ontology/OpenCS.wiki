@@ -39,7 +39,7 @@ you want UI for containers),
    - `volume_numbers` is a string consisting of CSIS archive volumes you want to process in a form of numbers separated by commas (e.g. "1,2,3"). If you don't specify this variable, every volume from archive web page will be taken for the final graph. 
    - `issue_numbers` is a string consisting of SCPE archive issues you want to process in a form of numbers separated by commas (e.g. "1,2,3"). If you don't specify this variable, every issue from archive web page will be taken for the final graph.
 
-After invoking this script, images will be downloaded and then containers will be initialized. This process might take a dozen minutes on a slower device. Following initialization, the pipeline will process the provided papers, and the final knowledge graph will be visible on a host machine within a folder `kg-pipeline/final_output`. Due to the file size limitations, we divide a Turtle file containing the final graph into a few sub-files describing information about:
+After invoking this script, images will be downloaded and then containers will be initialized. This process might take a dozen minutes on a slower device. Following initialization, the pipeline will process the provided papers, and the final knowledge graph will be visible on a host machine within a folder `kg-pipeline/final_output`. Additionally, after the execution of each module, a directory will be created in `kg-pipeline` to store its respective output. Due to the file size limitations, we divide a Turtle file containing the final graph into a few sub-files describing information about:
 * articles,
 * authors,
 * bibliography,
