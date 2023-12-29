@@ -20,24 +20,22 @@ you want UI for containers),
 * git: 2.34.1
 
 # Instalation
-1. Set your working directory to the location where you want to download this repository.
-3. run `git clone https://github.com/OpenCS-ontology/kg-pipeline`
 
 1. Open Linux/WSL terminal,
 2. choose the directory where you want to store the main pipeline repository and `cd` to it,
 3. run `git clone https://github.com/OpenCS-ontology/kg-pipeline` to clone the main pipeline repository
 4. run `cd kg-pipeline`
-5. Download Docker Desktop from the [official page](https://www.docker.com/products/docker-desktop/) and follow the installation guide
+5. if you decided to install Docker Desktop, run it
 
 # User guide
 1. Make sure your working directory is set to `kg-pipeline` repository folder
-2. Make sure Docker Desktop is running
+2. Make sure Docker engine is running
 3. Run `bash ./run_project.sh  csis_volumes=volume_numbers scpe_issues=issue_numbers`, where:
    
    - `volume_numbers` is a string consisting of CSIS archive volumes you want to process in a form of numbers separated by commas (e.g. "1,2,3"). If you don't specify this variable, every volume from archive web page will be taken for the final graph. 
    - `issue_numbers` is a string consisting of SCPE archive issues you want to process in a form of numbers separated by commas (e.g. "1,2,3"). If you don't specify this variable, every issue from archive web page will be taken for the final graph.
 
-After invoking this script, containers will be initialized. This process that might take a dozen minutes on a slower device. Following initialization, the pipeline will process the provided papers, and the final knowledge graph will be visible within the container of the Publication Recommender module in a folder `output/knowledge_graph`. Due to the file size limitations we divide a Turtle file containing the final graph into few sub-files describing information about:
+After invoking this script, images will be downloaded and then containers will be initialized. This process might take a dozen minutes on a slower device. Following initialization, the pipeline will process the provided papers, and the final knowledge graph will be visible on a host machine within a folder `kg-pipeline/final_output`. Due to the file size limitations, we divide a Turtle file containing the final graph into a few sub-files describing information about:
 * articles,
 * authors,
 * bibliography,
@@ -45,8 +43,6 @@ After invoking this script, containers will be initialized. This process that mi
 * papers
 * organizations
 * other entities
-
-To download these files to your local device, you can simply right-click each file and choose the save option.
 
 # Solution schema
 
