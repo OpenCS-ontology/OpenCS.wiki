@@ -6,8 +6,18 @@ each specifically designed to execute a distinct data processing step. These con
 a single shell file that is stored within this repository. The solution consists of the components covered in [Modules](KG-pipeline#modules) section.
 
 
-# Requirements
-To use our solution, we recommend a Linux system or installing [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) on Windows. The solution relies on Docker containers, making it essential to have a running Docker engine. For optimal performance, we recommend installing [Docker Desktop](https://docs.docker.com/desktop/). To ensure smooth operation, it is advised to allocate at least 30 GB of disk space for the Docker Desktop installation, as the containers for the modules will be stored there. There is no need for a specific Python version or the download of any libraries, as the entire environment for each pipeline component will be set up inside their respective containers. Users are not required to perform any additional configurations before running our solution; everything will be automated for them.
+# Environment configuration and requirements
+Environment configuration:
+* (recommendation) use Linux system or [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) while using Windows,
+* have at least 30 GB of free disk space
+
+Requirements:
+* Bash: 5.1.16(1)-release
+* Docker engine: 24.0.6, download one of the following:
+  * [Docker Desktop](https://www.docker.com/products/docker-desktop/) from the official page 7 following the installation guide (recommended if
+you want UI for containers),
+  * [Docker engine](https://docs.docker.com/engine/install/ubuntu/) from the official page 8 following the installation guide.
+* git: 2.34.1
 
 # Instalation
 1. Set your working directory to the location where you want to download this repository.
@@ -52,18 +62,6 @@ Here add diagram with solution design
 
 # Developer guide
 
-## Environment
-Environment configuration:
-* (recommendation) use Linux system or [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) while using Windows,
-* have at least 30 GB of free disk space
-
-Requirements:
-* Bash: 5.1.16(1)-release
-* Docker engine: 24.0.6, download one of the following:
-  * [Docker Desktop](https://www.docker.com/products/docker-desktop/) from the official page 7 following the installation guide (recommended if
-you want UI for containers),
-  * [Docker engine](https://docs.docker.com/engine/install/ubuntu/) from the official page 8 following the installation guide.
-* git: 2.34.1
 
 ## Module modification guide
 In order to modify majority of KG-pipeline it is the best to refer to developer guides in specific module. However, if there is a need to customize the entire pipeline orchestration, an analysis of the following components is recommended:
