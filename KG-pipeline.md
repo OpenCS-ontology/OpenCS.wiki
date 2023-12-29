@@ -22,9 +22,13 @@ you want UI for containers),
 # Instalation
 
 1. Open Linux/WSL terminal,
+
 2. choose the directory where you want to store the main pipeline repository and `cd` to it,
+
 3. run `git clone https://github.com/OpenCS-ontology/kg-pipeline` to clone the main pipeline repository
+
 4. run `cd kg-pipeline`
+
 5. if you decided to install Docker Desktop, run it
 
 # User guide
