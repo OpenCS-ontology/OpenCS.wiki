@@ -68,4 +68,4 @@ after the tests are completed.
 * Post checkout code
 * complete job
 
-The step labeled `Check if container runs properly` contains the primary test script. It executes the container on a sample of test papers, verifying the capability to scrape information from PDF files. Subsequently, it stores the scraped data and conducts the necessary data transformation for each paper. Finally, it assesses whether the graph generated from the test paper is isomorphic to a correct solution tailored for that specific paper.
+The step labeled `Check if container runs properly` contains the primary test script. It executes the container on 14 test papers, verifying the capability to scrape information from PDF files. Subsequently, it stores the scraped data and conducts the necessary data transformation for each paper. Finally, it assesses whether the graph generated from the test paper is isomorphic to a correct solution tailored for that specific paper.
