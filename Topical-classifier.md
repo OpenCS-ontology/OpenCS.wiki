@@ -148,7 +148,8 @@ This step is responsible for creating test environment, running test script and 
 * Post checkout code
 * Complete job
 
-The critical step in this process is the Check if container runs properly stage. It executes the module using a set of test concepts and Turtle files, actively verifying whether the most crucial outputs are within the expected format or range throughout the execution.
+The critical step in this process is the `Check if container runs properly stage`. It executes the module using a set of test concepts and a test Turtle file, actively verifying whether functions return values in proper format or if literals are in possible range
+range..
 
 #### build-and-push-image
 
