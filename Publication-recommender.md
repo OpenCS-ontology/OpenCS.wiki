@@ -121,7 +121,7 @@ This step is responsible for creating test environment, running test script and 
 * Post checkout Repository
 * Complete job
 
-The most important step here is `Check if container runs properly`. It runs `similar_papers.py` and `merge_graphs.py` on a sample of test files and checks whetever some output values are in proper range, type, etc. 
+The most important step here is `Check if container runs properly`. It runs the `merge_graphs.py` script and `similar_papers.py` script on 6 sample papers: 3 from SCPE and 3 from CSIS archives. In both of those scripts, assert commands were used to verify whether key functions return values and if these values adhere to the expected format.
 
 #### build-and-push-image
 This step is responsible for building image for this module and pushing it to Github image repository. This repository serves as the source from which we download the image during the KG-pipeline run. Step will only succeed when the Dockerfile is specified correctly, so it's also a crucial test for this component. The following jobs are executed as part of this step:
