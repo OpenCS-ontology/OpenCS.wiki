@@ -1,5 +1,6 @@
 Welcome to the OpenCS wiki!
 
 Important pages:
-* [Ontology schema](Schema)
-* [KG-pipeline overview](KG-pipeline)
+
+* [[OpenCS ontology schema|schema]]
+* [[Publication knowledge graph|kg-pipeline]]
