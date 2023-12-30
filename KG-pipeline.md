@@ -50,7 +50,8 @@ After invoking this script, images will be downloaded and then containers will b
 
 # Solution schema
 
-Here add diagram with solution design
+![solution_schema](https://github.com/OpenCS-ontology/OpenCS/assets/72312243/0305488e-7a20-4d82-970e-66001d552ba9)
+
 
 # Modules description
 
