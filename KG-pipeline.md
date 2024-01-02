@@ -46,7 +46,6 @@ After invoking this script, images will be downloaded and then containers will b
 * conference papers,
 * papers
 * organizations
-* other entities
 
 # Solution schema
 
