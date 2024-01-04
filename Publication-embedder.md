@@ -12,7 +12,7 @@ After that our solution splits concepts from [OpenCS ontology](https://github.co
 ```json 
 {
    "OpenCS_ID_1": {
-      "prefLabel": "string or list of strings"
+      "prefLabel": "string"
       "related": "string or list of strings"
       "broader": "string or list of strings"
       "embedding": "list with embedding vector"
