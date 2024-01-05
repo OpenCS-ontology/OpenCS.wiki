@@ -61,7 +61,7 @@ search_params = {
     "ignore_growing": False
 }
 ```
-We employ offset: 1 to skip the most closely related article. This is done intentionally, as the queried article itself is considered, and we aim to exclude it from the results by introducing an offset of 1.
+We employ offset: 1 to skip the most closely related article. This is done intentionally, as the queried article itself is considered
 6. The solution generates an output file that comprises each scraped article along with a list of related papers, accompanied by their respective relation scores.
 
 Note that:
