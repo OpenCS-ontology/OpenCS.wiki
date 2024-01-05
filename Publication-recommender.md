@@ -103,7 +103,7 @@ This module is dependent on the Milvus database, requiring the simultaneous oper
 * `milvus minio` (minio/minio:RELEASE.2023-03-20T20-16-18Z)
 * `milvus standalone` (milvusdb/milvus:v2.3.3)
 
-This module connects to this network using a Python API `pymilvus`
+This module connects to this network using a Python client `pymilvus`
 ### Module testing
 Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps: 
 ![recommender_test](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/9c521b98-857a-422a-9881-4c035df806b3)
