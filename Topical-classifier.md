@@ -131,7 +131,7 @@ This module integrates with other components of KG-pipeline through Docker volum
 This module utilizes Elasticsearch for conducting concept matching with papers, and for this purpose, it collaborates with:
 * elasticsearch container (docker.elastic.co/elasticsearch/elasticsearch:7.12.1)
 
-It connects to ES container utilizing Python API `elasticsearch`. 
+It connects to ES container utilizing Python client `elasticsearch`. 
 ### Module testing
 Test for this module are automated and integrated with CI thanks to the Github Workflows. The workflow is triggered after each push to the main branch and consists of the following steps:
 ![topical_tests](https://github.com/OpenCS-ontology/OpenCS/assets/72541790/59e37249-0e1f-423d-8d2d-617bfaed7fff)
