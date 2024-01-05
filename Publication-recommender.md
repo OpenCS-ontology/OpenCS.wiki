@@ -5,11 +5,11 @@ This component is responsible for finding similar articles based on their embedd
 1. The solution establishes a connection to the milvus-standalone container, operating under the assumption that the containers milvus-standalone, milvus-etcd, and milvus-minio are already running. This prerequisite is anticipated and integrated into the KG-pipeline, ensuring the seamless execution of the solution by leveraging the presence of these specified containers.
 2. It creates a Milvus collection within a database with the following schema:
 ```python
-    CollectionSchema(
-        fields=[paper_id, embedding_field, paper_title],
-        description="Paper similarity finder",
-        enable_dynamic_field=True,
-    )
+CollectionSchema(
+    fields=[paper_id, embedding_field, paper_title],
+    description="Paper similarity finder",
+    enable_dynamic_field=True,
+)
 ```
 
 where
