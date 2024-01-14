@@ -8,4 +8,5 @@
     * [[Topical classifier|Topical-classifier]]
     * [[Publication recommender|Publication-recommender]]
   * [[Publication KG ontology|publication-kg-ontology]]
+* [[CI pipeline|CI-Pipeline]]
 
