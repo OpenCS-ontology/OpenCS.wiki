@@ -99,6 +99,8 @@ Workflow used for invoking all the validation checks functions, as well as for c
 
 ### Preliminary steps
 
+The preliminary steps in this workflow are analogous to the steps in another workflows. They include defining the Docker container (from the [OpenCS CI-worker repository](https://github.com/OpenCS-ontology/ci-worker)) and performing a checkout into the [main OpenCS repository](https://github.com/OpenCS-ontology/OpenCS), by using the ready [*checkout*](https://github.com/actions/checkout) action in version **4**.
+
 ### Validation step
 
 ### Uploading validation report
