@@ -9,4 +9,5 @@
     * [[Publication recommender|Publication-recommender]]
   * [[Publication KG ontology|publication-kg-ontology]]
 * [[CI pipeline|CI-Pipeline]]
+  * [[SHACL validation|SHACL-validation-checks]]
 
