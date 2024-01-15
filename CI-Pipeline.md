@@ -103,5 +103,28 @@ The preliminary steps in this workflow are analogous to the steps in another wor
 
 ### Validation step
 
+This step involves invoking the [*validate_jena.sh*](https://github.com/OpenCS-ontology/ci-worker/blob/main/validate_jena.sh) script. This script is located in the *ci-worker* repository.   
+This script relies on applying the [*Apache Jena*](https://jena.apache.org/) framework to the OpenCS ontology. The *Apache Jena* is installed in the Docker (defined in the [OpenCS CI-worker repository](https://github.com/OpenCS-ontology/ci-worker)) in version **4.10.0**.  
+The first step of the script is creating the */package* folder. Then all the files from the [*core directory*](https://github.com/OpenCS-ontology/OpenCS/tree/main/ontology/core) (containing all the graph entries) are merged into one `core.ttl` file by using the Apache Jena's *turtle command*. Next, Jena is used to perform validation checks on all the entries -- the checks are defined in the [*shacl_constraints.ttl*](https://github.com/OpenCS-ontology/OpenCS/blob/main/ontology/shacl_constraints.ttl) file in the main OpenCS repository. More detailed description of the checks can be found on a separate page: <page link>.   
+Finally, a short report based on the performed checks is displayed. The report is defined in form of a *Sparql query* in the  [*validation_short_report.rq*](https://github.com/OpenCS-ontology/ci-worker/blob/main/validation_short_report.rq) file (also in the *ci-worker* repository). It displays the summary of the number of warnings, information and errors that occurred during the check run in a form of a small table. If the run was not successful, i.e. there have been errors, and not just warnings or information, the whole workflow run is failed.
+
 ### Uploading validation report
+
+In the final step of the workflow, the validation report is updated. The `validation_report.ttl` is located in the `/package` folder. By using the [*actions/upload-artifact*](https://github.com/actions/upload-artifact) (in version **3**), we are able to upload it as an artifact and attach it into the run summary files. To find the report, on the [main OpenCS repository](https://github.com/OpenCS-ontology/OpenCS) one needs to go to *actions* -> *validate* (on the left) -> choose the run that is to be checked -> the report is located in the *artifacts* section and can be downloaded.  
+The validation report is uploaded in a  zipped `validation_report.ttl` file.  
+Example warning message in the report looks as follows:
+```
+sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ocs:C45220;
+                 sh:resultMessage              "Disjoint[<http://www.w3.org/2004/02/skos/core#related>]: not disjoint: <https://w3id.org/ocs/ont/C35315> is in [https://w3id.org/ocs/ont/C41081, https://w3id.org/ocs/ont/C42913, https://w3id.org/ocs/ont/C44461, https://w3id.org/ocs/ont/C41326, https://w3id.org/ocs/ont/C36051, https://w3id.org/ocs/ont/C33053, https://w3id.org/ocs/ont/C38074, https://w3id.org/ocs/ont/C19629, https://w3id.org/ocs/ont/C35315, https://w3id.org/ocs/ont/C32749, https://w3id.org/ocs/ont/C36335, https://w3id.org/ocs/ont/C40450]";
+                 sh:resultPath                 [ sh:oneOrMorePath
+                                   skos:broader ];
+                 sh:resultSeverity             sh:Warning;
+                 sh:sourceConstraintComponent  sh:DisjointConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      ocs:C35315
+               ];
+```
+This particular message informs about the lack of disjoint between **skos:related** and **skos:broader** in certain elements of the graph.   
+This step runs only if the workflow has not been canceled. 
 
