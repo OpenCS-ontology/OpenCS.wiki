@@ -1,5 +1,7 @@
 * [[Home]]
 * [[OpenCS ontology schema|schema]]
+* [[CI pipelines|CI-Pipeline]]
+  * [[SHACL validation|SHACL-validation-checks]]
 * [[Publication knowledge graph|KG-pipeline]]
   * KG pipeline modules:
     * [[Publication scraper|Publication-scraper]]
@@ -8,6 +10,4 @@
     * [[Topical classifier|Topical-classifier]]
     * [[Publication recommender|Publication-recommender]]
   * [[Publication KG ontology|publication-kg-ontology]]
-* [[CI pipeline|CI-Pipeline]]
-  * [[SHACL validation|SHACL-validation-checks]]
 
