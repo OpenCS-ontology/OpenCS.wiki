@@ -4,7 +4,7 @@ This page represents the brief description of all the validation checks currentl
 
 # Validation checks
 
-All the subsequent sub-sections of this section contain descriptions of the various *SCHACL* checks performed on OpenCS graph.
+All the subsequent sub-sections of this section contain descriptions of the various *SHACL* checks performed on OpenCS graph.
 
 ### Single PrefLabel Per Language Rule
 
