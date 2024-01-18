@@ -85,13 +85,16 @@ In this step the ready [*softprops/action-gh-release*](https://github.com/softpr
 
 In this step 4 new folders are created: `/output_files`, `/tag`, `/stable` and `/versions`. Files `opencs.ttl.gz`, `opencs.rdf.gz` and `opencs.nt.gz` are then unpacked into the `/output_files` folder. Finally, all the unpacked files are copied from the `/output_files` folder into the `/tag` and `/stable` folders.
 
+### Preparing data for ontology web browser
+In this step a Python script `prepare_browser_data.py` is executed. It takes as input the latest `/stable/opencs.ttl` file, loads the knowledge graph to add skos:narrow property (based on skos:broader) and outputs a `browser` directory with subdirectories 00, 01, etc., each containing serialised JSON-LD files for each concept (1000 per subdirectory) and an additional subdirectory `core` to store `index_dict.json`, a dictionary of (prefLabel, conceptId) that is used by the web browser.
+
 ### Generating and preparing index pages
 
 This step is almost analogous to the one in the [pre-release workflow](#Pre-release-workflow). The only difference is that the resulting `page.md` file is copied as `index.md` into the `tag`, `stable` and `versions` directories, and there is an additional step of setting a new environmental variable containing a path to the folder with named after the current tag version.
 
 ### Pushing files to another directory
 
-A step in which files from the `/tag`, `/stable` and `/versions` folders are copied into their respective folder counterparts in the [OpenCS ontology website repository](https://github.com/OpenCS-ontology/OpenCS-ontology.github.io/tree/main). It begins with a *set up git* step, in which a ready function [*webfactory/ssh-agent*](https://github.com/webfactory/ssh-agent) is invoked. This function is used in the version **0.7.0** (it is worth noting that newer version, i.e. **0.8.0** is rising security errors). This function is used in order to properly set up the private SSH keys on the current worker node in the workflow.  
+A step in which files from the `/tag`, `/stable`,`/versions`, and `/browser` folders are copied into their respective folder counterparts in the [OpenCS ontology website repository](https://github.com/OpenCS-ontology/OpenCS-ontology.github.io/tree/main). It begins with a *set up git* step, in which a ready function [*webfactory/ssh-agent*](https://github.com/webfactory/ssh-agent) is invoked. This function is used in the version **0.7.0** (it is worth noting that newer version, i.e. **0.8.0** is rising security errors). This function is used in order to properly set up the private SSH keys on the current worker node in the workflow.  
 Finally, the files are copied across repositories. This is done by simply cloning the [OpenCS ontology website repository](https://github.com/OpenCS-ontology/OpenCS-ontology.github.io/tree/main) by using the `git clone` command. Files are copied using a simple `cp` command, and then all the changes are added to git (`git add`), commited (`git commit`) and pushed into the *ontology website* repository.
 
 # Validate workflow
